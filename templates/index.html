@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Thomas Algorithm</title>
+
+    <link rel="stylesheet"
+    href="{{url_for('static',
+    filename='style.css')}}">
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="nav-left">
+
+        <a href="/examples" class="btn">
+            Examples
+        </a>
+
+        <a href="/calculator" class="btn">
+            Calculator
+        </a>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        Ethan P. Ragot CpE
+
+    </div>
+
+</div>
+
+<div class="title">
+<h1>Thomas Algorithm for Tridiagonal Systems</h1>
+</div>
+
+<h2>Introduction</h2>
+
+<p>
+
+The <b>Thomas Algorithm</b>, also called the
+<b>Tridiagonal Matrix Algorithm (TDMA)</b>,
+is a specialized numerical method used for solving a
+system of linear equations whose coefficient matrix
+is tridiagonal.
+
+A tridiagonal matrix is a matrix where nonzero values
+appear only on the:
+
+</p>
+
+<ul>
+
+<li>Main diagonal</li>
+<li>Subdiagonal (below main diagonal)</li>
+<li>Superdiagonal (above main diagonal)</li>
+
+</ul>
+
+<p>
+All other entries are equal to zero.
+</p>
+
+
+<h2>General Form</h2>
+
+<p>
+A tridiagonal system can be represented as:
+
+</p>
+
+$$
+a_i x_{i-1}
++
+b_i x_i
++
+c_i x_{i+1}
+=
+d_i
+$$
+
+
+<p>
+where:
+</p>
+
+<ul>
+<li><b>a<sub>i</sub></b> = subdiagonal coefficients</li>
+<li><b>b<sub>i</sub></b> = main diagonal coefficients</li>
+<li><b>c<sub>i</sub></b> = superdiagonal coefficients</li>
+<li><b>d<sub>i</sub></b> = right-side constants</li>
+<li><b>x<sub>i</sub></b> = unknown variables</li>
+</ul>
+
+<h2>Why Use Thomas Algorithm?</h2>
+
+<p>
+Unlike ordinary Gaussian Elimination,
+which requires a large number of computations,
+the Thomas Algorithm takes advantage of the
+special tridiagonal structure.
+
+Because of this optimization, computational complexity
+is reduced from:
+</p>
+
+$$
+O(n^3)
+$$
+
+<p>
+to:
+</p>
+
+$$
+O(n)
+$$
+
+<p>
+This makes the algorithm much faster and more efficient,
+especially for large systems.
+</p>
+
+
+<h2>Procedure</h2>
+
+<ol>
+
+<li>
+Forward Elimination
+</li>
+<li>
+Compute modified coefficients
+</li>
+<li>
+Back Substitution
+</li>
+
+</ol>
+
+
+
+<h2>Forward Elimination Equations</h2>
+
+$$
+c'_i=
+\frac{c_i}
+{b_i-a_ic'_{i-1}}
+$$
+
+
+$$
+d'_i=
+\frac{
+d_i-a_id'_{i-1}
+}
+{
+b_i-a_ic'_{i-1}
+}
+$$
+
+
+
+<h2>Back Substitution</h2>
+
+$$
+x_n=d'_n
+$$
+
+$$
+x_i=
+d'_i
+-
+c'_ix_{i+1}
+$$
+
+
+<h2>Applications</h2>
+
+<ul>
+
+<li>Numerical Analysis</li>
+<li>Finite Difference Methods</li>
+<li>Heat Transfer Problems</li>
+<li>Computational Physics</li>
+<li>Boundary Value Problems</li>
+<li>Engineering Simulations</li>
+
+</ul>
+
+<p>
+The Thomas Algorithm is widely used because of
+its simplicity, speed, and low memory requirements.
+</p>
+
+</body>
+
+</html>

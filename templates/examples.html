@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Worked Examples</title>
+
+<link rel="stylesheet"
+href="{{url_for('static',
+filename='style.css')}}">
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="nav-left">
+
+<a href="/" class="btn">
+Home
+</a>
+
+<a href="/calculator" class="btn">
+Calculator
+</a>
+
+</div>
+</div>
+
+<div class="page-title">
+<h1>Worked Examples</h1>
+
+<p>
+Step-by-step solutions using the Thomas Algorithm
+</p>
+
+</div>
+<div class="example-card">
+<h2>Example 1</h2>
+<h3>Given System</h3>
+
+$$
+2x_1+x_2=5
+$$
+
+$$
+x_1+3x_2+x_3=10
+$$
+
+$$
+x_2+4x_3=12
+$$
+
+<h3>Matrix Form</h3>
+
+$$
+\begin{bmatrix}
+2&1&0\\
+1&3&1\\
+0&1&4
+\end{bmatrix}
+
+\begin{bmatrix}
+x_1\\
+x_2\\
+x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+5\\
+10\\
+12
+\end{bmatrix}
+$$
+
+<h3>Step 1: Identify Coefficients</h3>
+
+$$a=[0,1,1]$$
+$$b=[2,3,4]$$
+$$c=[1,1,0]$$
+$$d=[5,10,12]$$
+
+
+<h3>Step 2: Forward Elimination</h3>
+
+$$
+c'_1=\frac12=.5
+$$
+
+$$
+d'_1=\frac52=2.5
+$$
+
+$$
+c'_2=
+\frac1{3-(1)(.5)}
+=.4
+$$
+
+$$
+d'_2=
+\frac{10-2.5}{2.5}
+=3
+$$
+
+<h3>Step 3: Back Substitution</h3>
+
+$$x_3=2.5$$
+
+$$x_2=3-(.4)(2.5)=2$$
+
+$$x_1=2.5-(.5)(2)=1.5$$
+
+
+<div class="final-answer">
+<h3>Final Answer</h3>
+
+$$
+x_1=1.5
+$$
+
+$$
+x_2=2
+$$
+
+$$
+x_3=2.5
+$$
+
+</div>
+</div>
+
+<div class="example-card">
+<h2>Example 2</h2>
+<h3>Given System</h3>
+
+$$
+4x_1+x_2=7
+$$
+
+$$
+2x_1+5x_2+x_3=8
+$$
+
+$$
+x_2+3x_3=6
+$$
+
+<h3>Matrix Form</h3>
+$$
+\begin{bmatrix}
+4&1&0\\
+2&5&1\\
+0&1&3
+\end{bmatrix}
+
+\begin{bmatrix}
+x_1\\
+x_2\\
+x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+7\\
+8\\
+6
+\end{bmatrix}
+$$
+
+<h3>Step 1: Identify Coefficients</h3>
+
+$$a=[0,2,1]$$
+
+$$b=[4,5,3]$$
+
+$$c=[1,1,0]$$
+
+$$d=[7,8,6]$$
+
+<h3>Step 2: Forward Elimination</h3>
+
+$$
+c'_1=.25
+$$
+
+$$
+d'_1=1.75
+$$
+
+$$
+c'_2=
+\frac1{5-(2)(.25)}
+=.222
+$$
+
+$$
+d'_2=
+\frac{8-3.5}{4.5}
+=1
+$$
+
+
+<h3>Step 3: Back Substitution</h3>
+
+$$x_3=1.8$$
+$$x_2=1-(.222)(1.8)=.6$$
+$$x_1=1.75-(.25)(.6)=1.6$$
+
+
+<div class="final-answer">
+<h3>Final Answer</h3>
+
+$$
+x_1=1.6
+$$
+
+$$
+x_2=.6
+$$
+
+$$
+x_3=1.8
+$$
+
+</div>
+</div>
+
+
+</body>
+</html>
